@@ -9,4 +9,4 @@ class module_connect(GDO_Module):
         self.add_css('css/pygdo-connect.css')
 
     def gdo_init_sidebar(self, page: 'GDT_Page'):
-        page._left_bar.add_field(GDT_Link().text('module_connect').href(self.href('overview')))
+        page._left_bar.add_field(GDT_Link().text('module_connect').href(self.href('overview')).icon('network'))
