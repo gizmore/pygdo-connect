@@ -97,11 +97,13 @@ class overview(MethodQueryTable):
     def listed_channels(server: GDO_Server) -> list:
         """Return the useful public channel list for one connector.
 
-        Discord has no IRC-style join loop: its channel records are discovered
-        from gateway events, so all known channels are useful to show.  Other
-        connectors expose only their opted-in autojoin channels.
+        SIP channels represent private calls, not entry points, even when
+        older rows have autojoin enabled. Discord has no IRC-style join loop.
         """
-        if getattr(server, 'get_connector_name', lambda: '')() == 'discord':
+        connector = getattr(server, 'get_connector_name', lambda: '')()
+        if connector == 'sip':
+            return []
+        if connector == 'discord':
             return list(server.query_channels())
         return overview.autojoin_channels(server)
 

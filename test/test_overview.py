@@ -149,6 +149,16 @@ class ConnectOverviewTest(unittest.TestCase):
         self.assertEqual(1, len(channels))
         self.assertEqual('1', channels[0].enabled)
 
+    def test_sip_never_lists_private_call_channels(self):
+        class Server:
+            def get_connector_name(self):
+                return 'sip'
+
+            def query_channels(self):
+                raise AssertionError('The public page must not read SIP call channels')
+
+        self.assertEqual('', overview.render_autojoin_channels(Server()))
+
     @patch('gdo.connect.method.overview.t', side_effect=lambda key, *_: key)
     def test_discord_shows_all_known_channels(self, _):
         class Channel:
